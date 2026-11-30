@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a feature, a new experiment or baseline, or a documentation improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What are you trying to do, and what is missing or hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What you would like to see. Sketches, references and links to papers are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: evidence-impact
+    attributes:
+      label: Would this add or change a reported number?
+      description: New or changed numbers need a committed artifact, a seed, the command and an evidence label.
+      options:
+        - "No, code or docs only"
+        - "Yes, it adds a new result"
+        - "Yes, it changes an existing result"
+        - "Not sure"
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a pull request for this.

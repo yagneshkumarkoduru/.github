@@ -1,0 +1,94 @@
+name: Reproducibility report
+description: You ran the documented command and could not reproduce a reported number.
+title: "[Repro]: "
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every number in these repositories should be backed by a committed
+        artifact, with the seed, command and environment that produced it.
+        If you could not get the same value, this report is valuable even if
+        the difference is small. Negative findings are kept, not hidden.
+  - type: input
+    id: claimed-value
+    attributes:
+      label: Reported result
+      description: The number exactly as written, and where it appears (README section, EVIDENCE.md row, paper table).
+      placeholder: "<value as written>, README section <n>"
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence-label
+    attributes:
+      label: Evidence label shown for that result
+      options:
+        - measured
+        - simulation
+        - model
+        - synthetic
+        - not labelled
+    validations:
+      required: true
+  - type: input
+    id: artifact
+    attributes:
+      label: Artifact path
+      description: The committed file the number is supposed to come from, if one is cited.
+      placeholder: "results/<experiment>/<file>.json"
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      description: The exact command line, including all flags.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Seed(s)
+      placeholder: "0, 1, 2"
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA
+      description: Output of `git rev-parse HEAD`.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python and package versions (`pip freeze` excerpt), CPU/GPU, toolchain or board, and dataset version.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: observed
+    attributes:
+      label: Observed value
+      description: What you got, with the spread if you ran several seeds.
+      placeholder: "<value> (mean of <n> seeds, std <s>)"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Full output
+      description: Paste the run log or the produced artifact. It is formatted as code automatically.
+      render: text
+  - type: textarea
+    id: deviations
+    attributes:
+      label: Differences from the documented procedure
+      description: Anything you changed, skipped or could not run (smaller epochs, different hardware, missing data).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran the command on an unmodified checkout of the commit above, or listed every change.
+          required: true
+        - label: I removed secrets, tokens, absolute local paths and personal data from everything pasted above.
+          required: true
